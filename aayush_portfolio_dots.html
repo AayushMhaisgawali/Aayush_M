@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aayush Mhaisgawali - Electrical Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#fafafa;
+  --border:#e5e5e5;
+  --border2:#ebebeb;
+  --text:#0a0a0a;
+  --muted:#6b7280;
+  --hint:#9ca3af;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+#dot-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 2rem;height:56px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(8px);
+}
+.nav-left{display:flex;align-items:center;gap:.5rem}
+.nav-logo{font-size:13px;font-weight:500;letter-spacing:-.01em}
+.nav-slash{color:var(--hint);font-weight:300;margin:0 2px}
+.nav-role{font-size:12px;color:var(--muted)}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{
+  font-size:12px;color:var(--muted);padding:0 .9rem;height:56px;
+  display:flex;align-items:center;border-left:1px solid var(--border);
+  transition:color .15s,background .15s;
+}
+.nav-links a:hover{color:var(--text);background:rgba(250,250,250,.9)}
+.nav-links li:last-child a{border-right:1px solid var(--border)}
+
+.wrap{position:relative;z-index:5;margin-top:56px}
+
+.hero{
+  display:grid;
+  grid-template-columns:minmax(420px,1fr) minmax(320px,40vw);
+  min-height:calc(100vh - 56px);
+  border-bottom:1px solid var(--border);
+  background:transparent;
+}
+.hero-left{
+  padding:4rem 2.5rem 4rem 2rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hero-right{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2.5rem 4rem 2.5rem 2rem;
+}
+.hero-img-wrap{
+  width:300px;
+  height:380px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:18px;
+  background:#fff;
+  padding:8px;
+  box-shadow:0 16px 38px rgba(0,0,0,.08);
+}
+.hero-img-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 18%;
+  display:block;
+  border-radius:12px;
+}
+.hero-name{font-size:clamp(2.8rem,6vw,4.8rem);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--text);margin-bottom:1.2rem}
+.hero-sub{font-size:clamp(2.8rem,6vw,4.8rem);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--hint);margin-bottom:2.5rem}
+.hero-desc{max-width:520px;font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:2.5rem;font-weight:400}
+.hero-actions{display:flex;align-items:center;gap:.75rem}
+.btn-solid{background:var(--text);color:#fff;padding:0 1.2rem;height:36px;border-radius:6px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:.4rem;transition:opacity .15s}
+.btn-solid:hover{opacity:.8}
+.btn-outline{background:rgba(255,255,255,.7);color:var(--text);padding:0 1.2rem;height:36px;border-radius:6px;font-size:13px;font-weight:400;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:.4rem;transition:border-color .15s,background .15s}
+.btn-outline:hover{border-color:#c0c0c0;background:var(--bg2)}
+
+section{border-bottom:1px solid var(--border);background:rgba(255,255,255,.6)}
+.sec-inner{padding:3rem 2rem}
+.sec-row{display:grid;grid-template-columns:200px 1fr;gap:3rem}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--hint);padding-top:2px}
+
+.skill-groups{display:flex;flex-direction:column;gap:1.2rem}
+.sg-title{font-size:11px;color:var(--hint);letter-spacing:.04em;margin-bottom:.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:12px;color:var(--muted);background:rgba(250,250,250,.9);border:1px solid var(--border);padding:.2rem .65rem;border-radius:4px}
+
+.exp-list{display:flex;flex-direction:column}
+.exp-item{padding:1.5rem 0;border-bottom:1px solid var(--border2);display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start}
+.exp-item:last-child{border-bottom:none;padding-bottom:0}
+.exp-org{font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--hint);margin-bottom:.25rem}
+.exp-role{font-size:14px;font-weight:500;color:var(--text);margin-bottom:.4rem}
+.exp-desc{font-size:13px;color:var(--muted);line-height:1.7;max-width:480px}
+.exp-date{font-size:11px;color:var(--hint);white-space:nowrap;text-align:right;padding-top:2px}
+
+.proj-list{display:flex;flex-direction:column}
+.proj-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--border2);cursor:pointer;transition:padding-left .15s}
+.proj-item:last-child{border-bottom:none;padding-bottom:0}
+.proj-item:hover{padding-left:4px}
+.proj-item:first-child{padding-top:0}
+.proj-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:.3rem}
+.proj-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.proj-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.ptag{font-size:10px;font-weight:500;letter-spacing:.04em;background:var(--bg2);border:1px solid var(--border);color:var(--muted);padding:.15rem .5rem;border-radius:3px}
+.proj-arr{font-size:14px;color:var(--hint)}
+
+.clink{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--border2);font-size:13px;color:var(--muted);transition:color .15s}
+.clink:last-child{border-bottom:none}
+.clink:hover{color:var(--text)}
+.clink-left{display:flex;align-items:center;gap:.75rem}
+.ctype{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--hint);width:56px}
+.contact-note{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+
+footer{position:relative;z-index:5;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.8)}
+.foot-left{font-size:12px;color:var(--muted)}
+.foot-right{font-size:11px;color:var(--hint)}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:3rem 1.5rem 2rem}
+  .hero-right{justify-content:flex-start;padding:0 1.5rem 2rem;border-top:1px solid var(--border)}
+}
+@media(max-width:800px){
+  .sec-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .sec-inner{padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<canvas id="dot-canvas"></canvas>
+
+<nav>
+  <div class="nav-left">
+    <span class="nav-logo">Aayush Mhaisgawali</span>
+    <span class="nav-slash">/</span>
+    <span class="nav-role">Electrical Engineer</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#proj">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-name">Aayush Mhaisgawali</div>
+      <div class="hero-sub">Electrical Engineer &amp; Builder</div>
+      <p class="hero-desc">Third-year B.Tech student at JDCOEM specialising in embedded systems, IoT architecture, and full-stack development. I build things that bridge hardware and software - from edge ML models on microcontrollers to web platforms.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-solid">Get in touch &rarr;</a>
+        <a href="#proj" class="btn-outline">View projects</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="Aayu_portfolio_img.jpeg" alt="Aayush Mhaisgawali portrait" />
+      </div>
+    </div>
+  </div>
+  <section id="skills">
+    <div class="sec-inner">
+      <div class="sec-row">
+        <div class="sec-label">Skills</div>
+        <div class="skill-groups">
+          <div><div class="sg-title">Embedded &amp; IoT</div><div class="tags"><span class="tag">ESP32</span><span class="tag">Raspberry Pi</span><span class="tag">Arduino</span><span class="tag">MQTT</span><span class="tag">TCP/IP</span><span class="tag">Edge Computing</span></div></div>
+          <div><div class="sg-title">Programming</div><div class="tags"><span class="tag">C / C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
+          <div><div class="sg-title">Frameworks &amp; databases</div><div class="tags"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span></div></div>
+          <div><div class="sg-title">Simulation &amp; tools</div><div class="tags"><span class="tag">MATLAB</span><span class="tag">LTspice</span><span class="tag">Multisim</span><span class="tag">Git / GitHub</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exp">
+    <div class="sec-inner">
+      <div class="sec-row">
+        <div class="sec-label">Experience</div>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div><div class="exp-org">VNIT Nagpur</div><div class="exp-role">Project Intern &mdash; Predictive Maintenance</div><p class="exp-desc">Building a low-cost acoustic sensor array with edge processing. Implementing lightweight ML models on ULP microcontrollers for on-device fault classification, reducing latency and bandwidth overhead.</p></div>
+            <div class="exp-date">Dec 2025 &ndash; Present</div>
+          </div>
+          <div class="exp-item">
+            <div><div class="exp-org">VNIT Nagpur</div><div class="exp-role">Research Intern &mdash; Memristor Systems</div><p class="exp-desc">Researched memristor-based full-bridge rectifiers with LLC converters. Developed MATLAB simulation models to study nonlinear behavior. Co-authored a research paper based on the findings.</p></div>
+            <div class="exp-date">Jun &ndash; Jul 2025</div>
+          </div>
+          <div class="exp-item">
+            <div><div class="exp-org">Accenture</div><div class="exp-role">Virtual Intern &mdash; Job Simulation</div><p class="exp-desc">Healthcare client simulation involving mobile app optimization and UX-driven project prioritization.</p></div>
+            <div class="exp-date">Aug 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proj">
+    <div class="sec-inner">
+      <div class="sec-row">
+        <div class="sec-label">Projects</div>
+        <div class="proj-list">
+          <div class="proj-item">
+            <div><div class="proj-name">Acoustic &amp; Thermal Anomaly Detection</div><div class="proj-desc">Non-invasive predictive maintenance for EV charging stations. Real-time edge algorithms on microcontrollers for on-device fault classification.</div></div>
+            <div class="proj-right"><span class="ptag">ESP32</span><span class="ptag">ML</span><span class="ptag">IoT</span><span class="proj-arr">&#8599;</span></div>
+          </div>
+          <div class="proj-item">
+            <div><div class="proj-name">E-Bike Safety Speed Control System</div><div class="proj-desc">Real-time speed regulation using sensor fusion and embedded control algorithms. Automated obstacle detection and safety alerts. Best project award &mdash; Semester IV.</div></div>
+            <div class="proj-right"><span class="ptag">C++</span><span class="ptag">Embedded</span><span class="proj-arr">&#8599;</span></div>
+          </div>
+          <div class="proj-item">
+            <div><div class="proj-name">Task Scheduling AI Agent</div><div class="proj-desc">Python-based intelligent task manager with automated prioritization and scheduling via API integration.</div></div>
+            <div class="proj-right"><span class="ptag">Python</span><span class="ptag">AI</span><span class="proj-arr">&#8599;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-inner">
+      <div class="sec-row">
+        <div class="sec-label">Contact</div>
+        <div>
+          <div style="font-size:1.4rem;font-weight:600;letter-spacing:-0.03em;margin-bottom:0.6rem;">Let's work together.</div>
+          <p class="contact-note">Open to research collaborations, engineering internships, and interesting side projects. Based in Nagpur &mdash; available remotely.</p>
+          <div>
+            <a class="clink" href="mailto:ayushmhaisgawali@gmail.com"><span class="clink-left"><span class="ctype">Email</span>ayushmhaisgawali@gmail.com</span><span>&#8599;</span></a>
+            <a class="clink" href="#"><span class="clink-left"><span class="ctype">LinkedIn</span>linkedin.com/in/aayush</span><span>&#8599;</span></a>
+            <a class="clink" href="#"><span class="clink-left"><span class="ctype">GitHub</span>github.com/aayush</span><span>&#8599;</span></a>
+            <a class="clink" href="tel:+919765223639"><span class="clink-left"><span class="ctype">Phone</span>+91 97652 23639</span><span>&#8599;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span class="foot-left">Aayush Mhaisgawali &middot; Electrical Engineer</span>
+  <span class="foot-right">Nagpur, Maharashtra &middot; 2025</span>
+</footer>
+
+<script>
+const canvas = document.getElementById('dot-canvas');
+const ctx = canvas.getContext('2d');
+const GAP = 22;
+const DOT_R = 1.15;
+const RADIUS = 110;
+const BASE_ALPHA = 0.16;
+const HOVER_ALPHA = 0.82;
+const HOVER_SCALE = 2.9;
+
+let mouse = { x: -9999, y: -9999 };
+let dots = [];
+let raf;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  build();
+}
+
+function build() {
+  const cols = Math.ceil(canvas.width / GAP) + 1;
+  const rows = Math.ceil(canvas.height / GAP) + 1;
+  dots = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      dots.push({ x: c * GAP, y: r * GAP, scale: 1, alpha: BASE_ALPHA });
+    }
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < dots.length; i++) {
+    const d = dots[i];
+    const dx = d.x - mouse.x;
+    const dy = d.y - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const t = dist < RADIUS ? 1 - dist / RADIUS : 0;
+    const targetAlpha = BASE_ALPHA + (HOVER_ALPHA - BASE_ALPHA) * t;
+    const targetScale = 1 + (HOVER_SCALE - 1) * t;
+    d.alpha += (targetAlpha - d.alpha) * 0.18;
+    d.scale += (targetScale - d.scale) * 0.18;
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, DOT_R * d.scale, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,0,0,${d.alpha})`;
+    ctx.fill();
+  }
+  raf = requestAnimationFrame(draw);
+}
+
+window.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+window.addEventListener('mouseleave', () => {
+  mouse.x = -9999;
+  mouse.y = -9999;
+});
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(raf);
+  resize();
+  draw();
+});
+new ResizeObserver(() => {
+  cancelAnimationFrame(raf);
+  resize();
+  draw();
+}).observe(document.body);
+
+resize();
+draw();
+</script>
+</body>
+</html>
